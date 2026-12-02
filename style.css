@@ -1,0 +1,1052 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   1. GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8B5CF6;
+    --primary-dark: #6D28D9;
+    --pink: #F472B6;
+    --text: #28213A;
+    --muted: #817991;
+    --white: #FFFFFF;
+    --glass: rgba(255, 255, 255, 0.88);
+    --border: rgba(255, 255, 255, 0.9);
+    --shadow: 0 15px 40px rgba(55, 30, 100, 0.10);
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: linear-gradient(
+        135deg,
+        #F5EEFF,
+        #FCEAF4,
+        #EAE5FF,
+        #FFF0E8
+    );
+    background-size: 300% 300%;
+    animation: backgroundFlow 18s ease infinite;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+@keyframes backgroundFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   2. BACKGROUND DECORATION
+========================= */
+
+.bg-circle {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(5px);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+    animation: floatBubble 10s ease-in-out infinite alternate;
+}
+
+.circle-one {
+    width: 280px;
+    height: 280px;
+    background: #C4A5FF;
+    top: -100px;
+    right: 10%;
+}
+
+.circle-two {
+    width: 220px;
+    height: 220px;
+    background: #FFB4D2;
+    bottom: 0;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.circle-three {
+    width: 160px;
+    height: 160px;
+    background: #A5B4FC;
+    top: 45%;
+    right: 3%;
+    animation-delay: 4s;
+}
+
+@keyframes floatBubble {
+    from { transform: translate(0, 0); }
+    to { transform: translate(25px, -35px); }
+}
+
+/* =========================
+   3. DASHBOARD LAYOUT
+========================= */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    gap: 24px;
+    padding: 22px;
+    position: relative;
+}
+
+/* =========================
+   4. SIDEBAR
+========================= */
+
+.sidebar {
+    width: 255px;
+    flex-shrink: 0;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        160deg,
+        #21143D,
+        #302052,
+        #43266C
+    );
+
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 25px;
+
+    box-shadow: 0 20px 50px rgba(35, 19, 64, 0.22);
+    color: white;
+}
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #A78BFA,
+        #EC4899
+    );
+
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 7px 20px rgba(167,139,250,0.3);
+}
+
+.brand h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+}
+
+.brand p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #C7B8E8;
+    margin-top: 3px;
+}
+
+/* Menu heading */
+
+.menu-heading {
+    color: #A99BBC;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+/* Navigation */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 13px 15px;
+
+    color: #C5B9D9;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 13px;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.nav-item span {
+    width: 23px;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* Normal hover */
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.10);
+    color: white;
+    border-color: rgba(255,255,255,0.10);
+    transform: translateX(5px);
+}
+
+/* Selected menu */
+
+.nav-item.active {
+    color: white;
+
+    background: linear-gradient(
+        110deg,
+        #8B5CF6,
+        #A855F7
+    );
+
+    border-color: rgba(255,255,255,0.18);
+
+    box-shadow:
+        0 7px 22px rgba(139,92,246,0.30),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+
+    transform: translateX(4px);
+}
+
+.nav-item.active:hover {
+    background: linear-gradient(
+        110deg,
+        #A78BFA,
+        #C084FC
+    );
+
+    transform: translateX(6px);
+}
+
+/* Sidebar profile */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 8px 5px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #F472B6, #A78BFA);
+    color: white;
+    font-weight: 800;
+}
+
+.mini-profile h4 {
+    font-size: 12px;
+    color: white;
+}
+
+.mini-profile p {
+    font-size: 10px;
+    color: #BBAFD0;
+    margin-top: 3px;
+}
+
+/* =========================
+   5. MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.top-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.topbar h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.theme-btn {
+    width: 47px;
+    height: 47px;
+
+    border: 1px solid white;
+    border-radius: 15px;
+
+    background: white;
+    color: var(--primary-dark);
+    font-size: 22px;
+
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    transform: rotate(20deg) scale(1.06);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.2);
+}
+
+/* =========================
+   6. PAGE TRANSITIONS
+========================= */
+
+.page {
+    display: none;
+    animation: pageShow 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   7. HOME SECTION
+========================= */
+
+.welcome-text {
+    margin: 10px 0 25px;
+}
+
+.welcome-text p {
+    color: var(--primary-dark);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.welcome-text h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+.welcome-text span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Clock card */
+
+.clock-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 55px 25px;
+    text-align: center;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+
+    transition: 0.35s;
+}
+
+.clock-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 55px rgba(76,42,120,0.16);
+}
+
+.clock-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.time-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+#clock {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(48px, 8vw, 92px);
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        110deg,
+        #6D28D9,
+        #A855F7,
+        #EC4899
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    font-variant-numeric: tabular-nums;
+}
+
+#period {
+    color: #A855F7;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#date {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   8. BUTTONS
+========================= */
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 23px;
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.primary-btn {
+    color: white;
+    border: none;
+
+    background: linear-gradient(
+        110deg,
+        #7C3AED,
+        #A855F7
+    );
+
+    box-shadow: 0 7px 20px rgba(124,58,237,0.23);
+}
+
+.primary-btn:hover {
+    background: linear-gradient(
+        110deg,
+        #6D28D9,
+        #9333EA
+    );
+
+    transform: translateY(-3px);
+    box-shadow: 0 11px 25px rgba(124,58,237,0.32);
+}
+
+.secondary-btn {
+    background: white;
+    color: #7544D8;
+    border: 1px solid #E3D5FF;
+}
+
+.secondary-btn:hover {
+    background: #F1E9FF;
+    border-color: #B99AFF;
+    transform: translateY(-2px);
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* =========================
+   9. HOME INFO CARDS
+========================= */
+
+.home-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+
+    background: var(--glass);
+    border: 1px solid white;
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(76,42,120,0.15);
+}
+
+.info-icon {
+    font-size: 28px;
+    color: #8B5CF6;
+}
+
+.info-card h3 {
+    font-size: 14px;
+}
+
+.info-card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* =========================
+   10. COMMON SECTION STYLES
+========================= */
+
+.section-intro {
+    margin: 10px 0 25px;
+}
+
+.section-intro h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.section-intro p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tool-card,
+.calendar-card,
+.motivation-card {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 35px;
+
+    text-align: center;
+
+    background: var(--glass);
+    border: 1px solid white;
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.tool-card label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px 0 8px;
+}
+
+.tool-card input {
+    padding: 12px;
+    border: 1px solid #DDD0F5;
+    border-radius: 11px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+.tool-card input:focus {
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+}
+
+.status {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.big-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.tool-card > input[type="time"] {
+    display: block;
+    width: 190px;
+    margin: 0 auto 20px;
+}
+
+/* =========================
+   11. WORLD CLOCK
+========================= */
+
+.city-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.city-card {
+    padding: 30px 15px;
+    text-align: center;
+
+    background: var(--glass);
+    border: 1px solid white;
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.city-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(76,42,120,0.17);
+}
+
+.city-card > span {
+    font-size: 35px;
+}
+
+.city-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.city-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.city-card h2 {
+    color: #8145E8;
+    font-size: 22px;
+    margin-top: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   12. TIMER & STOPWATCH
+========================= */
+
+.timer-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.timer-inputs input {
+    width: 90px;
+    text-align: center;
+}
+
+.timer-display,
+.stopwatch-display {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(35px, 7vw, 62px);
+    font-weight: 800;
+    color: #8145E8;
+    margin: 25px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.laps {
+    text-align: left;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid #E8DDF8;
+}
+
+.laps h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#lapList {
+    list-style: none;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+#lapList li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #EEE7F8;
+}
+
+/* =========================
+   13. CALENDAR
+========================= */
+
+.calendar-card {
+    max-width: 550px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+}
+
+.calendar-header button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #EEE5FF;
+    color: #7544D8;
+    transition: 0.2s;
+}
+
+.calendar-header button:hover {
+    background: #DCCBFF;
+    transform: scale(1.05);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-grid div {
+    padding: 11px 3px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.calendar-grid .day-name {
+    color: #7544D8;
+    font-weight: 800;
+}
+
+.calendar-grid .today {
+    background: linear-gradient(135deg, #8B5CF6, #A855F7);
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(139,92,246,0.25);
+}
+
+/* =========================
+   14. WEATHER
+========================= */
+
+.weather-search {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.weather-search input {
+    width: min(280px, 100%);
+}
+
+.weather-result {
+    margin-top: 30px;
+}
+
+.weather-symbol {
+    font-size: 55px;
+}
+
+.weather-result h2 {
+    color: #7544D8;
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    margin: 10px;
+}
+
+.weather-result h3 {
+    font-size: 16px;
+}
+
+.weather-result p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px;
+}
+
+/* =========================
+   15. MOTIVATION
+========================= */
+
+.motivation-card {
+    padding: 55px 30px;
+}
+
+.quote-icon {
+    font-family: Georgia, serif;
+    font-size: 80px;
+    line-height: 1;
+    color: #A855F7;
+}
+
+.motivation-card h2 {
+    max-width: 500px;
+    margin: 10px auto 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+}
+
+.motivation-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   16. FOOTER
+========================= */
+
+footer {
+    margin-top: auto;
+    padding-top: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer span {
+    color: #EC4899;
+}
+
+/* =========================
+   17. DARK MODE
+========================= */
+
+body.dark {
+    --text: #F4EDFF;
+    --muted: #B9AFCB;
+    --glass: rgba(39, 29, 57, 0.94);
+    --border: rgba(255,255,255,0.10);
+    --shadow: 0 15px 40px rgba(0,0,0,0.22);
+
+    background: linear-gradient(
+        135deg,
+        #171126,
+        #251A3A,
+        #302044
+    );
+    background-size: 300% 300%;
+}
+
+body.dark .sidebar {
+    background: linear-gradient(160deg, #171026, #25163D);
+}
+
+body.dark .tool-card input {
+    background: #342747;
+    border-color: #59456E;
+    color: white;
+}
+
+body.dark .secondary-btn {
+    background: #38294D;
+    border-color: #59456E;
+    color: #DCCAFF;
+}
+
+body.dark .calendar-header button {
+    background: #493461;
+    color: white;
+}
+
+body.dark .calendar-grid .day-name {
+    color: #C4A5FF;
+}
+
+body.dark .laps {
+    border-color: #49365F;
+}
+
+body.dark #lapList li {
+    border-color: #49365F;
+}
+
+body.dark .theme-btn {
+    background: #38294D;
+    color: #FFD166;
+    border-color: #59456E;
+}
+
+body.dark .info-card,
+body.dark .clock-card,
+body.dark .tool-card,
+body.dark .city-card,
+body.dark .calendar-card,
+body.dark .motivation-card {
+    border-color: rgba(255,255,255,0.08);
+}
+
+/* =========================
+   18. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom,
+    .menu-heading {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .nav-item {
+        width: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+        transform: none;
+    }
+
+    .main-content {
+        padding: 10px 5px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .welcome-text h2 {
+        font-size: 23px;
+    }
+
+    .clock-card {
+        padding: 40px 12px;
+    }
+
+    .home-bottom,
+    .city-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tool-card,
+    .calendar-card,
+    .motivation-card {
+        padding: 25px 15px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-grid div {
+        padding: 9px 1px;
+        font-size: 10px;
+    }
+
+    .weather-search input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeFlow | Digital Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-circle circle-one"></div>
+    <div class="bg-circle circle-two"></div>
+    <div class="bg-circle circle-three"></div>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">◷</div>
+                <div>
+                    <h2>TimeFlow</h2>
+                    <p>YOUR TIME SPACE</p>
+                </div>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="home">
+                    <span>⌂</span> Home
+                </button>
+                <button class="nav-item" data-page="world">
+                    <span>◎</span> World Clock
+                </button>
+                <button class="nav-item" data-page="alarm">
+                    <span>◉</span> Alarm
+                </button>
+                <button class="nav-item" data-page="timer">
+                    <span>◷</span> Countdown Timer
+                </button>
+                <button class="nav-item" data-page="stopwatch">
+                    <span>◴</span> Stopwatch
+                </button>
+                <button class="nav-item" data-page="calendar">
+                    <span>▦</span> Calendar
+                </button>
+                <button class="nav-item" data-page="weather">
+                    <span>☁</span> Weather
+                </button>
+                <button class="nav-item" data-page="motivation">
+                    <span>✦</span> Motivation
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="mini-profile">
+                    <div class="profile-icon">T</div>
+                    <div>
+                        <h4>TimeFlow</h4>
+                        <p>Manage your time</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="top-label">YOUR PERSONAL TIME DASHBOARD</p>
+                    <h1 id="pageTitle">Welcome Home</h1>
+                </div>
+
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☾</button>
+            </header>
+
+            <!-- HOME PAGE -->
+            <section class="page active" id="home">
+                <div class="welcome-text">
+                    <p id="greeting">Good Evening!</p>
+                    <h2>Make every second count.</h2>
+                    <span>Your time, your pace, your productivity.</span>
+                </div>
+
+                <div class="clock-card">
+                    <div class="clock-label">CURRENT TIME</div>
+                    <div class="time-display">
+                        <span id="clock">00:00:00</span>
+                        <span id="period">AM</span>
+                    </div>
+                    <p id="date"></p>
+
+                    <button id="formatToggle" class="primary-btn">
+                        Switch to 24-hour format
+                    </button>
+                </div>
+
+                <div class="home-bottom">
+                    <div class="info-card">
+                        <span class="info-icon">◷</span>
+                        <div>
+                            <h3>Stay on Track</h3>
+                            <p>Use your time wisely and make progress every day.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-icon">✦</span>
+                        <div>
+                            <h3>Explore Features</h3>
+                            <p>Choose a tool from the sidebar to get started.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WORLD CLOCK -->
+            <section class="page" id="world">
+                <div class="section-intro">
+                    <h2>World Clock 🌍</h2>
+                    <p>Explore the current time in different cities.</p>
+                </div>
+
+                <div class="city-grid">
+                    <div class="city-card">
+                        <span>🇮🇳</span>
+                        <h3>Chennai</h3>
+                        <p>India</p>
+                        <h2 id="chennaiTime">--:--:--</h2>
+                    </div>
+                    <div class="city-card">
+                        <span>🇬🇧</span>
+                        <h3>London</h3>
+                        <p>United Kingdom</p>
+                        <h2 id="londonTime">--:--:--</h2>
+                    </div>
+                    <div class="city-card">
+                        <span>🇺🇸</span>
+                        <h3>New York</h3>
+                        <p>United States</p>
+                        <h2 id="newyorkTime">--:--:--</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALARM -->
+            <section class="page" id="alarm">
+                <div class="section-intro">
+                    <h2>Alarm ⏰</h2>
+                    <p>Set a reminder for your important moments.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="big-icon">⏰</div>
+                    <label for="alarmTime">Choose alarm time</label>
+                    <input type="time" id="alarmTime">
+                    <button class="primary-btn" id="setAlarm">Set Alarm</button>
+                    <button class="secondary-btn" id="stopAlarm">Stop Alarm</button>
+                    <p id="alarmStatus" class="status">No alarm set</p>
+                </div>
+            </section>
+
+            <!-- COUNTDOWN TIMER -->
+            <section class="page" id="timer">
+                <div class="section-intro">
+                    <h2>Countdown Timer ⏳</h2>
+                    <p>Set a duration and focus on your task.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="timer-inputs">
+                        <div>
+                            <label for="timerHours">Hours</label>
+                            <input type="number" id="timerHours" min="0" max="99" value="0">
+                        </div>
+                        <div>
+                            <label for="timerMinutes">Minutes</label>
+                            <input type="number" id="timerMinutes" min="0" max="59" value="1">
+                        </div>
+                        <div>
+                            <label for="timerSeconds">Seconds</label>
+                            <input type="number" id="timerSeconds" min="0" max="59" value="0">
+                        </div>
+                    </div>
+
+                    <div class="timer-display" id="timerDisplay">00:01:00</div>
+
+                    <div class="button-group">
+                        <button class="primary-btn" id="startTimer">Start</button>
+                        <button class="secondary-btn" id="pauseTimer">Pause</button>
+                        <button class="secondary-btn" id="resetTimer">Reset</button>
+                    </div>
+                    <p id="timerStatus" class="status">Ready to start</p>
+                </div>
+            </section>
+
+            <!-- STOPWATCH -->
+            <section class="page" id="stopwatch">
+                <div class="section-intro">
+                    <h2>Stopwatch ⏱️</h2>
+                    <p>Track the time you spend on activities.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="stopwatch-display" id="stopwatchDisplay">00:00:00.00</div>
+
+                    <div class="button-group">
+                        <button class="primary-btn" id="startStopwatch">Start</button>
+                        <button class="secondary-btn" id="lapStopwatch">Lap</button>
+                        <button class="secondary-btn" id="resetStopwatch">Reset</button>
+                    </div>
+
+                    <div class="laps">
+                        <h3>Lap Records</h3>
+                        <ul id="lapList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALENDAR -->
+            <section class="page" id="calendar">
+                <div class="section-intro">
+                    <h2>Mini Calendar 📅</h2>
+                    <p>Check dates and plan your schedule.</p>
+                </div>
+
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <button id="prevMonth">❮</button>
+                        <h2 id="monthYear"></h2>
+                        <button id="nextMonth">❯</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+            </section>
+
+            <!-- WEATHER -->
+            <section class="page" id="weather">
+                <div class="section-intro">
+                    <h2>Weather ☁️</h2>
+                    <p>Check the current weather in a city.</p>
+                </div>
+
+                <div class="tool-card">
+                    <div class="weather-search">
+                        <input type="text" id="cityInput" placeholder="Enter city name">
+                        <button class="primary-btn" id="searchWeather">Search</button>
+                    </div>
+
+                    <div id="weatherResult" class="weather-result">
+                        <div class="weather-symbol">🌤️</div>
+                        <h2>Weather Updates</h2>
+                        <p>Enter a city name to see its weather.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOTIVATION -->
+            <section class="page" id="motivation">
+                <div class="section-intro">
+                    <h2>Daily Motivation ✨</h2>
+                    <p>A little inspiration for your day.</p>
+                </div>
+
+                <div class="motivation-card">
+                    <div class="quote-icon">“</div>
+                    <h2 id="quoteText">Great things take time. Keep going!</h2>
+                    <p id="quoteAuthor">— Daily Reminder</p>
+                    <button class="primary-btn" id="newQuote">New Motivation</button>
+                </div>
+            </section>
+
+            <footer>
+                <p>Made with <span>♥</span> | TimeFlow Digital Clock</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
